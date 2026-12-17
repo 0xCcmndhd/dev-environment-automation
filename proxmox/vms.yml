@@ -1,0 +1,26 @@
+# Proxmox VM inventory
+# VM "work" - CachyOS desktop VM with LUKS encryption
+# Copy this file to proxmox/vms.yml and edit as needed.
+
+vms:
+  - vmid: 3003
+    name: work
+    node: pve
+    clone:
+      template_id: 9001  # CachyOS template with LUKS support
+    memory: 8192
+    cores: 4
+    sockets: 1
+    cpu: host
+    disk:
+      size_gb: 120
+      storage: local-lvm
+    scsihw: virtio-scsi-pci
+    net:
+      bridge: vmbr0
+      vlan: 100
+      model: virtio
+    ipconfig0: "ip=dhcp"
+    autostart: false
+    tags: [work, desktop, cachyos]
+    pool: homelab
